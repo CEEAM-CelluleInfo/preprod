@@ -1,3 +1,5 @@
+import { isAnalyticsConfigured, openConsentSettings } from "@/lib/analytics";
+
 const Footer = () => {
   return (
     <footer className="bg-secondary border-t border-border text-white">
@@ -62,6 +64,18 @@ const Footer = () => {
           <a href="/politique-de-confidentialite" className="underline hover:text-primary transition-colors">
             Politique de confidentialité
           </a>
+          {isAnalyticsConfigured() && (
+            <>
+              {" · "}
+              <button
+                type="button"
+                onClick={openConsentSettings}
+                className="underline hover:text-primary transition-colors"
+              >
+                Gérer la mesure d'audience
+              </button>
+            </>
+          )}
         </p>
       </div>
     </footer>

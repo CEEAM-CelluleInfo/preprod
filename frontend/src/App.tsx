@@ -37,6 +37,7 @@ import ConnectedProposeActivity from "./pages/ConnectedUsers/ProposeActivityPage
 import CPanel from "./pages/ConnectedUsers/CPanel";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import ClassroomPage from "./pages/ClassroomPage";
+import Analytics from "./components/analytics/Analytics";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Analytics />
         <Routes>
 
           {/* LES ROUTES POUR LES VISITEURS */}
