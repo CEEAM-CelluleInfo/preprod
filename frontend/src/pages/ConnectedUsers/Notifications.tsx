@@ -8,6 +8,7 @@ import { NotificationTabs, NotificationTab } from '@/components/notifications/No
 import { NotificationCard } from '@/components/notifications/NotificationCard';
 import { Button } from '@/components/ui/button';
 import { useNotifications } from '../../hooks/useNotifications';
+import { track } from '@/lib/analytics';
 
 /**
  * Page Notifications connectee au backend
@@ -69,6 +70,7 @@ export const Notifications: React.FC = () => {
     if (!Number.isNaN(parsedId) && !notification.isRead) {
       await markAsRead(parsedId);
     }
+    track('notification_ouverte', { type: notification.type });
 
     if (notification.linkUrl) {
       navigate(notification.linkUrl);

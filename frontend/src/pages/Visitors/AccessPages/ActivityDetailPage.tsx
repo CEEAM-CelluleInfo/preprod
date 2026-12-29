@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import { ActivityService } from '@/services/activityService';
 import { Activity } from '@/types/activity';
 import { AuthService } from '@/services/authService';
+import { useTrackView } from '@/hooks/useTrackView';
 import { getRegistrationClosureReason } from '@/lib/registrationGuard';
 import {
   AlertCircle,
@@ -27,6 +28,7 @@ const ActivityDetailVisitorPage: React.FC = () => {
   const [registrationStatus, setRegistrationStatus] = useState<'idle' | 'success' | 'error' | 'already'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [currentUser, setCurrentUser] = useState(AuthService.getCurrentUser());
+  useTrackView('activite_consultee', activity?.id, { activite_id: activity?.id });
 
   useEffect(() => {
     if (!id) return;

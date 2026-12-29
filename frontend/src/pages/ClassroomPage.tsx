@@ -8,6 +8,7 @@ import ResourcesTable from '@/components/classroom/ResourcesTable';
 import ResourcePreviewModal from '@/components/classroom/ResourcePreviewModal';
 import { AuthService } from '@/services/authService';
 import { Navigate } from 'react-router-dom';
+import { track } from '@/lib/analytics';
 
 const ClassroomPage: React.FC = () => {
   const currentUser = AuthService.getCurrentUser();
@@ -398,6 +399,7 @@ const ClassroomPage: React.FC = () => {
               <ResourcesTable
                 resources={resources}
                 onPreview={(url) => { setPreviewUrl(url); setIsPreviewOpen(true); }}
+                onOpen={(r) => track('ressource_consultee', { ressource_id: r.id, matiere: r.subject })}
                 onDelete={canManage ? handleDeleteResource : undefined}
                 onEditSave={canManage ? handleUpdateResource : undefined}
               />

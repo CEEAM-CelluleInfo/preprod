@@ -15,6 +15,7 @@ import {
   UpcomingEventsApiResponse,
 } from '@/types/activity';
 import { apiDelete, apiGet, apiPost } from './api.config';
+import { track } from '@/lib/analytics';
 
 /**
  * Service pour gérer les activités
@@ -228,6 +229,7 @@ export class ActivityService {
   static async likeActivity(activityId: number): Promise<ActivityLikeStatus | null> {
     try {
       const response = await apiPost<ActivityLikeStatus>(`/activities/${activityId}/like/`, {}, true);
+      track('vote_activite_envoye', { activite_id: activityId });
       return response;
     } catch (error) {
       console.error(`Erreur lors du like de l'activité ${activityId}:`, error);
