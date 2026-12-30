@@ -5,6 +5,7 @@
 
 import { ActivityLikeStatus } from '@/types/activity';
 import { apiDelete, apiPost, STORAGE_KEYS } from './api.config';
+import { track } from '@/lib/analytics';
 
 // Pour compatibilité avec le stockage local (mode hors-ligne)
 const LOCAL_STORAGE_KEY = STORAGE_KEYS.LIKED_ACTIVITIES;
@@ -33,6 +34,7 @@ export class LikeService {
         {},
         true
       );
+      track('vote_activite_envoye', { activite_id: activityId });
       return response;
     } catch (error) {
       console.error(`Erreur lors du like de l'activité ${activityId}:`, error);

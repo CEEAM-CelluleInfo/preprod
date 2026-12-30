@@ -15,6 +15,7 @@ import {
   isUserAuthenticated,
 } from './api.config';
 import { User, AuthResponse, LoginFormData, RegisterFormData, AdminVerifyResponse } from '@/types/auth';
+import { identifyUser, resetUser, track } from '@/lib/analytics';
 
 async function parseOptionalJson<T>(response: Response): Promise<T | Record<string, never>> {
   const text = await response.text();
@@ -42,8 +43,9 @@ export class AuthService {
     // Stocker l'utilisateur en cache mémoire
     if (response.user) {
       setCachedUser(response.user);
+      identifyUser(response.user);
     }
-    
+
     return response;
   }
 
@@ -70,7 +72,8 @@ export class AuthService {
     
     // Ne pas stocker les données utilisateur après inscription
     // L'utilisateur doit d'abord vérifier son email avant de pouvoir se connecter
-    
+    track('inscription_terminee');
+
     return response;
   }
 
@@ -79,6 +82,7 @@ export class AuthService {
    */
   static async logout(): Promise<void> {
     clearUserCache();
+    resetUser();
 
     try {
       await apiPost('/auth/logout/', {});
@@ -114,6 +118,8 @@ export class AuthService {
       const response = await apiGet<{ user: User }>('/auth/me/', true);
       if (response.user) {
         setCachedUser(response.user);
+        // Restauration de session au rechargement : PostHog ne s'en souvient pas seul.
+        identifyUser(response.user);
         return response.user;
       }
       return null;

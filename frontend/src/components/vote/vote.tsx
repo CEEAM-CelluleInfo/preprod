@@ -3,6 +3,8 @@ import { Calendar, CheckCircle2, Clock3, ShieldAlert, Vote as VoteIcon } from 'l
 import { VoteService } from '@/services/voteService';
 import { ActiveVoteSessionResponse, VoteCandidate, VotePosition } from '@/types/vote';
 import { getAbsoluteMediaUrl } from '@/lib/utils';
+import { track } from '@/lib/analytics';
+import { useTrackView } from '@/hooks/useTrackView';
 
 const fmtDateTime = (value?: string) => {
   if (!value) return '-';
@@ -57,6 +59,8 @@ const VotePage = () => {
   }, [data]);
 
   const activePosition = positions[activePositionIndex];
+
+  useTrackView('election_consultee', data?.session?.id, { election_id: data?.session?.id });
 
   const isPositionAlreadyVoted = (positionId: number) => {
     return (data?.voted_position_ids || []).includes(positionId);
@@ -312,7 +316,11 @@ const VotePage = () => {
                         </div>
 
                         <button
-                          onClick={() => setPendingCandidate(candidate)}
+                          onClick={() => {
+                            setPendingCandidate(candidate);
+                            // Seul l'id de l'élection part, jamais le candidat.
+                            track('bulletin_ouvert', { election_id: data.session?.id });
+                          }}
                           disabled={disabled}
                           className={`px-4 py-2 rounded-lg text-sm font-semibold ${
                             disabled

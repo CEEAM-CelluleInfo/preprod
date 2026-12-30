@@ -5,6 +5,8 @@ import { ExternalLink } from 'lucide-react';
 interface Props {
   resources: ResourceItem[];
   onPreview: (url: string) => void;
+  /** Appelé quand la ressource est ouverte (aperçu ou nouvel onglet). */
+  onOpen?: (resource: ResourceItem) => void;
   onDelete?: (resourceId: number) => void;
   onEditSave?: (resourceId: number, payload: Partial<ResourceItem>) => Promise<void> | void;
 }
@@ -31,7 +33,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   examen: 'bg-red-100 text-red-700',
 };
 
-const ResourcesTable: React.FC<Props> = ({ resources, onPreview, onDelete, onEditSave }) => {
+const ResourcesTable: React.FC<Props> = ({ resources, onPreview, onOpen, onDelete, onEditSave }) => {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [draft, setDraft] = useState<Partial<ResourceItem>>({});
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -113,7 +115,7 @@ const ResourcesTable: React.FC<Props> = ({ resources, onPreview, onDelete, onEdi
                   <td className="px-4 py-2 text-sm text-gray-700 flex gap-2 flex-wrap">
                     {r.allow_preview && (
                       <button
-                        onClick={() => onPreview(r.url)}
+                        onClick={() => { onPreview(r.url); onOpen?.(r); }}
                         className="inline-flex items-center gap-1 rounded bg-blue-600 text-white px-3 py-1 text-sm"
                       >
                         Aperçu
@@ -157,6 +159,7 @@ const ResourcesTable: React.FC<Props> = ({ resources, onPreview, onDelete, onEdi
                           href={r.url}
                           target="_blank"
                           rel="noreferrer"
+                          onClick={() => onOpen?.(r)}
                           className="inline-flex items-center gap-1 rounded border px-3 py-1 text-sm"
                         >
                           Ouvrir <ExternalLink className="w-3 h-3" />

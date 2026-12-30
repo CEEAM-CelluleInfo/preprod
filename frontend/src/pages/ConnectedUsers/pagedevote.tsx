@@ -7,7 +7,8 @@ const VotePageWrapper = () => {
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       
-      <main className="flex-1">
+      {/* ph-no-capture : aucune capture PostHog dans la zone de vote (modales comprises, rendues ici). */}
+      <main className="flex-1 ph-no-capture">
         <VotePage />
       </main>
       
